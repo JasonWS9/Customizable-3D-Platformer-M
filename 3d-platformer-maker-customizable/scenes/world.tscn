@@ -1,0 +1,102 @@
+[gd_scene format=3 uid="uid://d2fegtheblj3y"]
+
+[ext_resource type="PackedScene" uid="uid://bkjdqfbyw0qkx" path="res://scenes/player.tscn" id="1_nnsk1"]
+[ext_resource type="Texture2D" uid="uid://peqiexxhsd2n" path="res://models/NightSkyHDRI002_4K_HDR.exr" id="1_rwgxs"]
+[ext_resource type="PackedScene" uid="uid://dvxhko80kcmfh" path="res://scenes/cube.tscn" id="3_4wyf3"]
+
+[sub_resource type="Shader" id="Shader_4wyf3"]
+code = "
+// NOTE: Shader automatically converted from Godot Engine 4.7.stable's PanoramaSkyMaterial.
+
+shader_type sky;
+
+uniform sampler2D source_panorama : filter_linear, source_color, hint_default_black;
+uniform float exposure : hint_range(0, 128) = 1.0;
+uniform float speed = 0.01;
+
+void sky() {
+	vec2 skycoords = vec2(SKY_COORDS.x + TIME * speed, SKY_COORDS.y);
+	
+	COLOR = texture(source_panorama, skycoords).rgb * exposure;
+}
+"
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_k0juu"]
+shader = SubResource("Shader_4wyf3")
+shader_parameter/source_panorama = ExtResource("1_rwgxs")
+shader_parameter/exposure = 1.0
+shader_parameter/speed = 0.001
+
+[sub_resource type="Sky" id="Sky_smehm"]
+sky_material = SubResource("ShaderMaterial_k0juu")
+
+[sub_resource type="Environment" id="Environment_71j4m"]
+background_mode = 2
+sky = SubResource("Sky_smehm")
+tonemap_mode = 2
+ssao_enabled = true
+glow_enabled = true
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_hyrd4"]
+size = Vector3(500, 0.2, 500)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_0s3u6"]
+albedo_color = Color(0.45840502, 0.45840508, 0.45840502, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_78l86"]
+material = SubResource("StandardMaterial3D_0s3u6")
+size = Vector3(500, 0.2, 500)
+
+[sub_resource type="BoxMesh" id="BoxMesh_4wyf3"]
+size = Vector3(5, 6, 1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_4wyf3"]
+size = Vector3(5, 6, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_k0juu"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_k0juu"]
+
+[node name="world" type="Node3D" unique_id=1046192842]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=963256157]
+environment = SubResource("Environment_71j4m")
+
+[node name="ground" type="StaticBody3D" parent="." unique_id=2112903212]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="ground" unique_id=20921421]
+shape = SubResource("BoxShape3D_hyrd4")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="ground" unique_id=253750040]
+mesh = SubResource("BoxMesh_78l86")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=885011301]
+transform = Transform3D(1, 0, 0, 0, -0.43345267, 0.90117633, 0, -0.90117633, -0.43345267, 0, 8.730086, 0)
+light_color = Color(0.92242587, 0.88284767, 0.8843898, 1)
+shadow_enabled = true
+
+[node name="player" parent="." unique_id=1258556808 instance=ExtResource("1_nnsk1")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2233514, 0)
+
+[node name="cubes" type="Node3D" parent="." unique_id=107102495]
+
+[node name="cube3" parent="cubes" unique_id=124534880 instance=ExtResource("3_4wyf3")]
+transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, -22.974815, 8.684592, -34.786617)
+
+[node name="MeshInstance3D" parent="cubes/cube3" index="0" unique_id=774058489]
+mesh = SubResource("BoxMesh_4wyf3")
+
+[node name="CollisionShape3D" parent="cubes/cube3" index="1" unique_id=364974091]
+shape = SubResource("BoxShape3D_4wyf3")
+
+[node name="cube" parent="cubes" unique_id=247134853 instance=ExtResource("3_4wyf3")]
+transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, 0, 1.3814735, -18.873558)
+
+[node name="MeshInstance3D" parent="cubes/cube" index="0" unique_id=774058489]
+mesh = SubResource("BoxMesh_k0juu")
+
+[node name="CollisionShape3D" parent="cubes/cube" index="1" unique_id=364974091]
+shape = SubResource("BoxShape3D_k0juu")
+
+[editable path="cubes/cube3"]
+[editable path="cubes/cube"]

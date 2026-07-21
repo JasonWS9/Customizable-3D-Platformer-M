@@ -1,0 +1,62 @@
+[gd_scene format=3 uid="uid://bkjdqfbyw0qkx"]
+
+[ext_resource type="Script" uid="uid://dk6536a3m37qi" path="res://scripts/player.gd" id="1_qhqgy"]
+[ext_resource type="Script" uid="uid://crvo8ekbocy41" path="res://scripts/StateMachine/state_machine.gd" id="2_tuyoq"]
+[ext_resource type="Script" uid="uid://cq38u05kgt2lk" path="res://scripts/StateMachine/idle_state.gd" id="3_tuyoq"]
+[ext_resource type="Script" uid="uid://cn8qn8uswi8qa" path="res://scripts/StateMachine/walk_state.gd" id="4_fjrip"]
+[ext_resource type="Script" uid="uid://bke2koxqw1hfg" path="res://scripts/StateMachine/jump_state.gd" id="5_fjrip"]
+[ext_resource type="Script" uid="uid://qymw4dicuuwr" path="res://scripts/StateMachine/fall_state.gd" id="6_smehm"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_qk2o7"]
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_qk2o7"]
+
+[node name="player" type="CharacterBody3D" unique_id=1258556808]
+script = ExtResource("1_qhqgy")
+speed = 6.0
+deceleration = 3.0
+jump_velocity = 7.0
+double_jump_velocity = 10.0
+triple_jump_velocity = 14.0
+default_gravity = 16.0
+falling_gravity = 20.0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1212412166]
+shape = SubResource("CapsuleShape3D_qk2o7")
+
+[node name="visuals" type="Node3D" parent="." unique_id=1157246093]
+
+[node name="model" type="MeshInstance3D" parent="visuals" unique_id=554111296]
+mesh = SubResource("CapsuleMesh_qk2o7")
+
+[node name="cameramount" type="Node3D" parent="." unique_id=795647221]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.4250474, 4.364006)
+
+[node name="Camera3D" type="Camera3D" parent="cameramount" unique_id=938815092]
+current = true
+
+[node name="StateMachine" type="Node" parent="." unique_id=73779424 node_paths=PackedStringArray("initial_state")]
+script = ExtResource("2_tuyoq")
+initial_state = NodePath("IdleState")
+
+[node name="IdleState" type="Node" parent="StateMachine" unique_id=1272903927]
+script = ExtResource("3_tuyoq")
+
+[node name="WalkState" type="Node" parent="StateMachine" unique_id=591311926]
+script = ExtResource("4_fjrip")
+
+[node name="JumpState" type="Node" parent="StateMachine" unique_id=1653819397]
+script = ExtResource("5_fjrip")
+
+[node name="FallState" type="Node" parent="StateMachine" unique_id=1826882575]
+script = ExtResource("6_smehm")
+
+[node name="jumpbuffertimer" type="Timer" parent="." unique_id=1055595264]
+wait_time = 0.1
+one_shot = true
+
+[node name="doublejumptimer" type="Timer" parent="." unique_id=1567177935]
+wait_time = 0.2
+one_shot = true
+
+[connection signal="timeout" from="doublejumptimer" to="." method="_on_doublejumptimer_timeout"]

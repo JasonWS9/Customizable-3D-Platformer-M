@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://dvxhko80kcmfh"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_8viuf"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_de83b"]
+
+[node name="cube" type="StaticBody3D" unique_id=124534880]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 0, 0)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=774058489]
+mesh = SubResource("BoxMesh_8viuf")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=364974091]
+shape = SubResource("BoxShape3D_de83b")
