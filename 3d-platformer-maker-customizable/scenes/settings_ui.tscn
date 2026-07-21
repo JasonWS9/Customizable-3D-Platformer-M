@@ -1,0 +1,73 @@
+[gd_scene format=3 uid="uid://4788h0fpk4w7"]
+
+[ext_resource type="Script" uid="uid://bijholu58s6ps" path="res://scripts/settings_ui.gd" id="1_b5ayt"]
+
+[node name="SettingsUI" type="Control" unique_id=1535497948 node_paths=PackedStringArray("speedslider", "doublejumptoggle")]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_b5ayt")
+speedslider = NodePath("speedlabel/speedslider")
+doublejumptoggle = NodePath("doublejumptoggle")
+
+[node name="doublejumptoggle" type="CheckButton" parent="." unique_id=1544186087]
+layout_mode = 0
+offset_left = 242.0
+offset_right = 501.0
+offset_bottom = 31.0
+text = "Enable Double/Triple Jump:"
+
+[node name="speedlabel" type="Label" parent="." unique_id=1260399199]
+layout_mode = 0
+offset_top = 3.0
+offset_right = 237.0
+offset_bottom = 26.0
+text = "Speed:"
+
+[node name="speedslider" type="HSlider" parent="speedlabel" unique_id=41356295]
+layout_mode = 0
+offset_left = 1.0
+offset_top = 22.0
+offset_right = 238.0
+offset_bottom = 38.0
+max_value = 15.0
+
+[node name="gravitylabel" type="Label" parent="." unique_id=1380206838]
+layout_mode = 0
+offset_left = 1.0
+offset_top = 42.0
+offset_right = 238.0
+offset_bottom = 65.0
+text = "Gravity:"
+
+[node name="gravityslider" type="HSlider" parent="gravitylabel" unique_id=1831876149]
+layout_mode = 0
+offset_left = 2.0
+offset_top = 28.0
+offset_right = 239.0
+offset_bottom = 44.0
+max_value = 50.0
+
+[node name="jumpheight label" type="Label" parent="." unique_id=1403598348]
+layout_mode = 0
+offset_left = 3.0
+offset_top = 90.0
+offset_right = 240.0
+offset_bottom = 113.0
+text = "JumpForce:"
+
+[node name="jumpheightslider" type="HSlider" parent="jumpheight label" unique_id=2139256992]
+layout_mode = 0
+offset_left = 2.0
+offset_top = 28.0
+offset_right = 239.0
+offset_bottom = 44.0
+max_value = 30.0
+
+[connection signal="toggled" from="doublejumptoggle" to="." method="_on_check_button_toggled"]
+[connection signal="value_changed" from="speedlabel/speedslider" to="." method="_on_speedslider_value_changed"]
+[connection signal="value_changed" from="gravitylabel/gravityslider" to="." method="_on_speedslider_value_changed"]
+[connection signal="value_changed" from="jumpheight label/jumpheightslider" to="." method="_on_speedslider_value_changed"]

@@ -1,8 +1,13 @@
 [gd_scene format=3 uid="uid://boyxwmw0j81cn"]
 
 [ext_resource type="PackedScene" uid="uid://d2fegtheblj3y" path="res://scenes/world.tscn" id="1_o5qli"]
+[ext_resource type="Script" uid="uid://d1o7o5xmplgyo" path="res://scripts/main.gd" id="1_sugp2"]
+[ext_resource type="PackedScene" uid="uid://4788h0fpk4w7" path="res://scenes/settings_ui.tscn" id="2_0wfyh"]
 
 [node name="main" type="Node" unique_id=1063948655]
+script = ExtResource("1_sugp2")
 
 [node name="world" parent="." unique_id=1046192842 instance=ExtResource("1_o5qli")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.013619214, -0.006953478, -0.0037562847)
+
+[node name="SettingsUI" parent="." unique_id=1535497948 instance=ExtResource("2_0wfyh")]
