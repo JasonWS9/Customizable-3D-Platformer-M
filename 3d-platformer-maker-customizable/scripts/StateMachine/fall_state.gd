@@ -5,6 +5,7 @@ class_name FallState
 func enter():
 	print_debug("entering fall state")
 	player.gravity = player.falling_gravity
+	#player.animation_player.play("Fall")
 	
 func exit():
 	player.gravity = player.default_gravity

@@ -3,17 +3,27 @@ extends State
 class_name JumpState
 
 var max_jumps: int = 2
+var jump_height: float
 
 func enter():
 	if player.jump_count > max_jumps:
 		player.jump_count = 0
 	
 	if player.jump_count == 0:
-		player.velocity.y = player.jump_velocity
+		jump_height = player.jump_height
+		player.animation_player.play("Jump")
 	elif player.jump_count == 1:
-		player.velocity.y = player.double_jump_velocity
-	elif player.jump_count == 2:
-		player.velocity.y = player.triple_jump_velocity
+		jump_height = player.double_jump_height
+		player.animation_player.play("Jump2")
+	elif player.jump_count == 2: 
+		if abs(player.velocity.x) > 4 or abs(player.velocity.z) > 4:
+			jump_height = player.triple_jump_height
+			player.animation_player.play("Jump3")
+		else:
+			jump_height = player.jump_height
+			player.animation_player.play("Jump")
+		
+	player.velocity.y = sqrt(2.0 * jump_height * player.gravity)
 
 	player.jump_count += 1
 	

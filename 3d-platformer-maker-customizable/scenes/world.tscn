@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://d2fegtheblj3y"]
 
 [ext_resource type="PackedScene" uid="uid://bkjdqfbyw0qkx" path="res://scenes/player.tscn" id="1_nnsk1"]
-[ext_resource type="Texture2D" uid="uid://peqiexxhsd2n" path="res://models/NightSkyHDRI002_4K_HDR.exr" id="1_rwgxs"]
+[ext_resource type="Texture2D" uid="uid://peqiexxhsd2n" path="res://assets/NightSkyHDRI002_4K_HDR.exr" id="1_rwgxs"]
 [ext_resource type="PackedScene" uid="uid://dvxhko80kcmfh" path="res://scenes/cube.tscn" id="3_4wyf3"]
 
 [sub_resource type="Shader" id="Shader_4wyf3"]
@@ -76,7 +76,6 @@ light_color = Color(0.92242587, 0.88284767, 0.8843898, 1)
 shadow_enabled = true
 
 [node name="player" parent="." unique_id=1258556808 instance=ExtResource("1_nnsk1")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2233514, 0)
 
 [node name="cubes" type="Node3D" parent="." unique_id=107102495]
 
