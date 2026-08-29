@@ -4,12 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://dvdiuouyr78kh"
-path="res://.godot/imported/Cube_Dirt_Side.gltf-fb277b63a97564b349557f1509e95035.scn"
+path="res://.godot/imported/Cube_Dirt_Side.gltf-aecc8f36b64e99746ad27f4418453b87.scn"
 
 [deps]
 
-source_file="res://assets/Platformer Game Kit - Dec 2021/Modular Platforms/Cube_Dirt_Side.gltf"
-dest_files=["res://.godot/imported/Cube_Dirt_Side.gltf-fb277b63a97564b349557f1509e95035.scn"]
+source_file="res://assets/Platformer Game Kit - Dec 2021/Modular Platforms/Single Height/glTF/Cube_Dirt_Side.gltf"
+dest_files=["res://.godot/imported/Cube_Dirt_Side.gltf-aecc8f36b64e99746ad27f4418453b87.scn"]
 
 [params]
 

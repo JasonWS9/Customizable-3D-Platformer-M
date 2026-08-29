@@ -3,13 +3,13 @@
 importer="scene"
 importer_version=1
 type="PackedScene"
-uid="uid://6k6txfbhp77x"
-path="res://.godot/imported/Cube_Dirt_Single.gltf-9b669fa883a0d52ed6aacf7cdf4b839e.scn"
+uid="uid://015q7t5rvw0w"
+path="res://.godot/imported/Cube_Grass_Corner_Tall.gltf-636d4e9f72d1bbd6f66ca8a1a1092c21.scn"
 
 [deps]
 
-source_file="res://assets/Platformer Game Kit - Dec 2021/Modular Platforms/Cube_Dirt_Single.gltf"
-dest_files=["res://.godot/imported/Cube_Dirt_Single.gltf-9b669fa883a0d52ed6aacf7cdf4b839e.scn"]
+source_file="res://assets/Platformer Game Kit - Dec 2021/Modular Platforms/3D/glTF/Cube_Grass_Corner_Tall.gltf"
+dest_files=["res://.godot/imported/Cube_Grass_Corner_Tall.gltf-636d4e9f72d1bbd6f66ca8a1a1092c21.scn"]
 
 [params]
 

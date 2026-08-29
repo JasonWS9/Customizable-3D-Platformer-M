@@ -3,6 +3,7 @@
 [ext_resource type="PackedScene" uid="uid://bkjdqfbyw0qkx" path="res://scenes/player.tscn" id="1_nnsk1"]
 [ext_resource type="Texture2D" uid="uid://peqiexxhsd2n" path="res://assets/NightSkyHDRI002_4K_HDR.exr" id="1_rwgxs"]
 [ext_resource type="PackedScene" uid="uid://dvxhko80kcmfh" path="res://scenes/cube.tscn" id="3_4wyf3"]
+[ext_resource type="MeshLibrary" uid="uid://3kd6hjujiwow" path="res://assets/tiles.tres" id="6_qfnet"]
 
 [sub_resource type="Shader" id="Shader_4wyf3"]
 code = "
@@ -96,6 +97,14 @@ mesh = SubResource("BoxMesh_k0juu")
 
 [node name="CollisionShape3D" parent="cubes/cube" index="1" unique_id=364974091]
 shape = SubResource("BoxShape3D_k0juu")
+
+[node name="GridMap" type="GridMap" parent="." unique_id=1682353274]
+mesh_library = ExtResource("6_qfnet")
+cell_size = Vector3(1, 1, 1)
+cell_octant_size = 1
+data = {
+"cells": PackedInt32Array(17, 11, 1048588, 17, 9, 1048588, 17, 7, 1048588, 17, 5, 1048588, 17, 3, 1048588)
+}
 
 [editable path="cubes/cube3"]
 [editable path="cubes/cube"]
