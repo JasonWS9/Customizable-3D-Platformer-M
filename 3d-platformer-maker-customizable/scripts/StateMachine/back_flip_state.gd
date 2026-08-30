@@ -16,7 +16,7 @@ func enter():
 func exit():
 	PlayerData.disable_movement = false
 
-func update(delta: float):
+func update(_delta: float):
 	#if Input.is_action_just_released("jump"):
 		#player.velocity.y *= 0.5
 		
@@ -26,10 +26,10 @@ func update(delta: float):
 	if player.velocity.y < -0.1 and !player.is_on_floor():
 		state_machine.change_state("fallstate")
 		
-	if player.is_on_wall_only() and !player.animation_player.is_playing():
+	if player.is_touching_wall() and !player.is_on_floor() and !player.animation_player.is_playing():
 		state_machine.change_state("wallhugstate")	
 		
-func physics_update(delta: float):
+func physics_update(_delta: float):
 	player.velocity.x = player.backflip_velocity * backwards_dir.x
 	player.velocity.z = player.backflip_velocity * backwards_dir.z
 	

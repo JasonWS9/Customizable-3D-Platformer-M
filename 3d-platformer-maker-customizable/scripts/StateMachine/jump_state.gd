@@ -5,10 +5,6 @@ class_name JumpState
 var max_jumps: int = 2
 var jump_height: float
 
-#func _on_doublejumptimer_timeout() -> void:
-	#if is_on_floor():
-		#jump_count = 0
-
 func enter():
 	if player.jump_count > max_jumps:
 		player.jump_count = 0
@@ -35,7 +31,7 @@ func enter():
 		
 	player.velocity.y = sqrt(2.0 * jump_height * player.gravity)
 
-func update(delta: float):
+func update(_delta: float):
 	if Input.is_action_just_released("jump") and jump_height != player.triple_jump_height:
 		player.velocity.y *= 0.5
 	
@@ -43,10 +39,6 @@ func update(delta: float):
 		state_machine.change_state("jumppeakstate")
 	if player.velocity.y < -0.1 and !player.is_on_floor():
 		state_machine.change_state("fallstate")
-	if player.is_on_wall_only():
+	if player.is_touching_wall() and !player.is_on_floor():
 		state_machine.change_state("wallhugstate")
 		
-
-func physics_update(delta: float):
-	pass
-	

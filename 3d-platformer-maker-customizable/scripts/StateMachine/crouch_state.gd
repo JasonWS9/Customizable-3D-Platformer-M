@@ -13,7 +13,7 @@ func enter():
 	player.speed *= 0.3
 
 	
-func update(delta: float):
+func update(_delta: float):
 	if !Input.is_action_pressed("crouch"):
 		if !player.direction:
 			state_machine.change_state("idlestate")
@@ -25,10 +25,10 @@ func update(delta: float):
 		else:
 			state_machine.change_state("backflipstate")
 	
-func physics_update(delta: float):
+func physics_update(_delta: float):
 	pass
 	
 func exit():
 	player.speed = current_speed
-	player.normal_collision.disabled = true
-	player.crouching_collision.disabled = false
+	player.normal_collision.disabled = false
+	player.crouching_collision.disabled = true

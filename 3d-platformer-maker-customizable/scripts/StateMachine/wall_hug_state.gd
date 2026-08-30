@@ -3,31 +3,28 @@ extends State
 class_name WallHugState
 
 func enter():
-	print_debug("entering wallhug state")
-	#player.gravity = player.wall_hug_gravity
 	player.animation_player.play("WallSlide")
+	PlayerData.disable_movement = true
+	player.velocity.x *= 0.2
+	player.velocity.z *= 0.2
 	
 func exit():
 	player.gravity = player.default_gravity
+	PlayerData.disable_movement = false
+
 	pass
 	
-func update(delta: float):
+func update(_delta: float):
 	if player.is_on_floor():
 		if player.direction:
 			state_machine.change_state("walkstate")
 		else: state_machine.change_state("idlestate")
-	if player.is_on_wall():
-		#if Input.is_action_just_pressed("jump"):
-		#	state_machine.change_state("walljumpstate")
-		pass
-	elif !player.is_on_floor():
+	if !player.is_touching_wall() and !player.is_on_floor():
 		state_machine.change_state("fallstate")
-		
-	print_debug(player.velocity.y)
-	
-func physics_update(delta: float):
+		pass
+			
+func physics_update(_delta: float):
 	if player.velocity.y < -0.1:
 		player.gravity = player.wall_hug_gravity
-	
-func handle_input(event: InputEvent):
-	pass
+	else:
+		player.gravity = player.default_gravity

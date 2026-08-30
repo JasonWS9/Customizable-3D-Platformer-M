@@ -2,7 +2,7 @@ extends CharacterBody3D
 
 class_name Player
 
-@onready var cameramount: Node3D = $cameramount
+
 @onready var visuals: Node3D = $visuals
 @onready var state_machine: StateMachine = $StateMachine
 @onready var jumpbuffertimer: Timer = $jumpbuffertimer
@@ -12,7 +12,12 @@ class_name Player
 @onready var normal_collision: CollisionShape3D = $normal_collision
 @onready var crouching_collision: CollisionShape3D = $crouching_collision
 
+@onready var wall_cast: ShapeCast3D = $wall_cast
+@onready var camera_3d: Camera3D = $spring_arm_pivot/Camera3D
+
+#region Variables
 @export_group("Movement")
+var direction: Vector3
 @export var speed: float = 8
 var accel: float
 var decel: float
@@ -45,10 +50,12 @@ var was_on_floor = true
 @export var can_dive: bool
 
 @export_group("Camera")
-@export var sens_horizontal = 0.5
-@export var sens_vertical = 0.4
+@export var camera_sensitivity = 0.5
 @export var cam_fov: float = 75.0
-@export var max_camera_vertical = 40
+@export_range(-90.0, 0, 1, "radians_as_degrees") var min_camera_vertical: float = -PI/2
+@export_range(0, 90.0, 1, "radians_as_degrees") var max_camera_vertical: float = PI/4
+@export var camera_lerp_power = 6
+@export var default_camera_zoom = 5
 
 @export_group("Gravity")
 var gravity : float
@@ -57,23 +64,17 @@ var gravity : float
 @export var jump_peak_gravity: float
 @export var wall_hug_gravity: float
 
-var direction: Vector3
+#endregion
 
 func _ready() -> void:
 	state_machine.start_state_machine()
 	gravity = default_gravity
 	crouching_collision.disabled = true
-
-func _input(event: InputEvent):
-	if event is InputEventMouseMotion and !PlayerData.disable_input:
-		# rotates the camera based on mouse input
-		rotate_y(deg_to_rad(-event.relative.x * sens_horizontal)) #player horizontally
-		cameramount.rotate_x(deg_to_rad(-event.relative.y * sens_vertical)) #camera mount vertically
-		# rotates visuals in opposite direction to stop character from spinning in place
-		visuals.rotate_y(deg_to_rad(event.relative.x * sens_horizontal))
 		
 func _physics_process(delta: float) -> void:
 
+	#if wall_cast.is_colliding():
+		#print_debug(wall_cast.get_collider(0))
 	#print_debug(gravity)
 	#print_debug(jump_count)
 	#print_debug(velocity)
@@ -90,6 +91,7 @@ func _physics_process(delta: float) -> void:
 
 	var input_dir := Input.get_vector("left", "right", "up", "down")
 	direction = (transform.basis * Vector3(input_dir.x, 0, input_dir.y)).normalized()
+	direction = direction.rotated(Vector3.UP, camera_3d.global_rotation.y)
 	
 	grounded_velocity = Vector3(velocity.x, 0, velocity.z)
 	
@@ -136,8 +138,7 @@ func _physics_process(delta: float) -> void:
 	
 	if direction:
 		if !PlayerData.disable_movement:
-			if state_machine.current_state != WallHugState:
-				visuals.look_at(position - direction)
+			visuals.look_at(position - direction)
 			grounded_velocity = grounded_velocity.move_toward(direction * speed, final_acceleration)
 
 	else:
@@ -147,6 +148,10 @@ func _physics_process(delta: float) -> void:
 	velocity.z = grounded_velocity.z
 
 	move_and_slide()
+
+func is_touching_wall() -> bool:
+	wall_cast.force_shapecast_update()
+	return wall_cast.is_colliding()
 
 func _on_doublejumptimer_timeout() -> void:
 	if is_on_floor():

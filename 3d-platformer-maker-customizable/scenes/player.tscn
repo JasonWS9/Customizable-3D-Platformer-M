@@ -11,28 +11,44 @@
 [ext_resource type="Script" uid="uid://ghm0rkgol4ws" path="res://scripts/StateMachine/crouch_state.gd" id="8_smehm"]
 [ext_resource type="Script" uid="uid://dx1jetcaeyerl" path="res://scripts/StateMachine/long_jump_state.gd" id="9_ur7pv"]
 [ext_resource type="Script" uid="uid://5auqgj6bxx0x" path="res://scripts/StateMachine/back_flip_state.gd" id="10_y4r1p"]
-[ext_resource type="Script" uid="uid://jnsnyfso1bae" path="res://scripts/wall_hug_state.gd" id="11_d2wvv"]
+[ext_resource type="Script" uid="uid://jnsnyfso1bae" path="res://scripts/StateMachine/wall_hug_state.gd" id="11_d2wvv"]
+[ext_resource type="Script" uid="uid://mchph30ndwlu" path="res://scripts/camera_spring_arm.gd" id="13_jej6c"]
+[ext_resource type="Script" uid="uid://dpn0tee3tvd18" path="res://scripts/camera_follow.gd" id="14_f1ej7"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_qk2o7"]
-radius = 0.44628906
-height = 1.6945801
+radius = 0.45
+height = 1.7
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_de83b"]
-height = 1.3023682
+radius = 0.45
+height = 1.25
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_f1ej7"]
+height = 0.7
+radius = 0.55
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_f1ej7"]
+radius = 0.3
 
 [node name="player" type="CharacterBody3D" unique_id=1258556808]
+collision_layer = 2
 script = ExtResource("1_qhqgy")
+camera_sensitivity = 0.01
+camera_lerp_power = 8
+default_camera_zoom = 6
 default_gravity = 16.0
 falling_gravity = 20.0
 jump_peak_gravity = 10.0
 wall_hug_gravity = 5.0
 
 [node name="normal_collision" type="CollisionShape3D" parent="." unique_id=1212412166]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.032785892, 0.82682276, 0.009682059)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.85, 0)
+visible = false
 shape = SubResource("CapsuleShape3D_qk2o7")
 
 [node name="crouching_collision" type="CollisionShape3D" parent="." unique_id=499996944]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5238905, 0.34205186)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.62, 0.27)
+visible = false
 shape = SubResource("CapsuleShape3D_de83b")
 
 [node name="visuals" type="Node3D" parent="." unique_id=1157246093]
@@ -41,43 +57,35 @@ shape = SubResource("CapsuleShape3D_de83b")
 unique_name_in_owner = true
 
 [node name="Skeleton3D" parent="visuals/3DGodotRobot/RobotArmature" parent_id_path=PackedInt32Array(1039304519, 1137060762) index="0" unique_id=956207384]
-bones/0/position = Vector3(-2.1378198e-16, 0.45035523, 0.029855084)
-bones/0/rotation = Quaternion(-0.08513876, 0.6991121, -0.10603004, 0.7019625)
-bones/1/rotation = Quaternion(0.16469906, 0.041460313, -0.044853136, 0.98445094)
-bones/4/position = Vector3(1.4901165e-08, 0.17607911, -0.010877882)
-bones/4/rotation = Quaternion(0.014661302, -0.22484665, 0.03973452, 0.97347325)
-bones/5/rotation = Quaternion(0.008212378, -1.4900705e-08, -2.080358e-09, 0.99996626)
-bones/7/position = Vector3(8.934208e-08, 0.5406087, 0.31222782)
-bones/7/rotation = Quaternion(0.003939636, 1.1175784e-07, -4.989938e-10, 0.99999225)
-bones/8/position = Vector3(1.14738064e-07, 0.08574934, 0.4187463)
-bones/8/rotation = Quaternion(0.003939639, 1.1920836e-07, -4.6964155e-10, 0.99999225)
-bones/9/position = Vector3(0.26732144, 0.0764982, -0.028223956)
-bones/10/position = Vector3(0.009435947, 0.22304305, -8.3657666e-05)
-bones/10/rotation = Quaternion(0.16719651, 0.72488046, 0.14125103, 0.65317833)
-bones/11/rotation = Quaternion(0.46970817, -0.06655456, 0.06819537, 0.877664)
-bones/12/rotation = Quaternion(0.0209349, 0.017021654, -0.017671369, 0.9994797)
-bones/13/position = Vector3(-0.2673215, 0.0764982, -0.028224017)
-bones/13/rotation = Quaternion(-0.50531477, 0.47724748, 0.50417954, 0.51253766)
-bones/14/position = Vector3(-0.009436009, 0.22304311, -8.3664556e-05)
-bones/14/rotation = Quaternion(-0.3586553, -0.651457, 0.35795948, 0.5646549)
-bones/15/rotation = Quaternion(0.36424488, 0.07404733, -0.05997601, 0.92641544)
-bones/16/rotation = Quaternion(0.02093491, -0.017021643, 0.017671376, 0.9994797)
-bones/17/position = Vector3(0.276084, 0.06599518, -0.0034687202)
-bones/17/rotation = Quaternion(0.54767436, 0.17483692, -0.033058763, 0.81755245)
-bones/18/rotation = Quaternion(0.8599456, 0.015806695, 0.009957946, 0.5100437)
-bones/19/rotation = Quaternion(-0.5833523, 0.016259857, -0.03734158, 0.8111974)
-bones/21/position = Vector3(-0.27608395, 0.06599524, -0.0034688131)
-bones/21/rotation = Quaternion(0.92032045, -0.39071056, 0.010159706, 0.015882006)
-bones/22/rotation = Quaternion(-0.006184278, -0.0049533797, -0.026989233, 0.99960434)
-bones/23/rotation = Quaternion(-0.42664546, 0.25283805, -0.43233955, 0.7530799)
-bones/24/rotation = Quaternion(6.366191e-08, 0.9807643, -0.19519578, -1.8282212e-06)
-
-[node name="cameramount" type="Node3D" parent="." unique_id=795647221]
-transform = Transform3D(1, 0, 0, 0, 0.9909531, 0.13420865, 0, -0.13420865, 0.9909531, 0, 3.0909421, 4.364006)
-
-[node name="Camera3D" type="Camera3D" parent="cameramount" unique_id=938815092]
-transform = Transform3D(1, 0, 0, 0, 0.9956423, 0.09325409, 0, -0.09325409, 0.9956423, 0, 0, 0)
-current = true
+bones/0/position = Vector3(-3.5255984e-16, 0.86128783, 0.029855084)
+bones/0/rotation = Quaternion(0.014909218, 1.1919608e-07, 1.7773132e-09, 0.9998889)
+bones/1/rotation = Quaternion(0.029448897, -1.52228e-14, 7.0211668e-09, 0.9995664)
+bones/4/position = Vector3(-5.237214e-16, 0.1535495, -0.011669086)
+bones/4/rotation = Quaternion(0.00540027, -1.1920753e-07, -6.4376265e-10, 0.99998546)
+bones/5/rotation = Quaternion(0.008212382, -4.9427408e-14, -1.9579842e-09, 0.99996626)
+bones/7/position = Vector3(7.444091e-08, 0.5406087, 0.3122278)
+bones/8/position = Vector3(9.979455e-08, 0.06320657, 0.41856864)
+bones/8/rotation = Quaternion(0.003939635, 1.1920836e-07, -4.696411e-10, 0.99999225)
+bones/9/position = Vector3(0.26732144, 0.0764982, -0.028223984)
+bones/9/rotation = Quaternion(-0.5216137, -0.45944592, -0.5204735, 0.4959194)
+bones/10/position = Vector3(0.009435951, 0.22304288, -8.365756e-05)
+bones/10/rotation = Quaternion(-0.3564415, 0.6178471, -0.43310672, 0.5510291)
+bones/11/rotation = Quaternion(-0.017577726, -0.09135095, 0.027113229, 0.9952944)
+bones/12/rotation = Quaternion(0.020934897, 0.017021656, -0.017671391, 0.9994797)
+bones/13/position = Vector3(-0.26732144, 0.0764982, -0.028223984)
+bones/13/rotation = Quaternion(-0.5216137, 0.45944592, 0.5204735, 0.4959194)
+bones/14/position = Vector3(-0.009435951, 0.22304288, -8.365756e-05)
+bones/14/rotation = Quaternion(-0.35644147, -0.6178471, 0.43310672, 0.5510291)
+bones/16/rotation = Quaternion(0.020934895, -0.017021654, 0.017671384, 0.9994797)
+bones/17/position = Vector3(0.276084, 0.06599521, -0.0034686895)
+bones/17/rotation = Quaternion(0.9914149, 0.020339565, -0.007486249, 0.12894535)
+bones/18/rotation = Quaternion(0.24962775, 0.008717708, 0.024974002, 0.96798056)
+bones/19/rotation = Quaternion(-0.60871387, 0.00331542, -0.004791212, 0.79336846)
+bones/21/position = Vector3(-0.27608398, 0.06599527, -0.0034688246)
+bones/21/rotation = Quaternion(0.9914149, -0.020339629, 0.007486257, 0.12894535)
+bones/22/rotation = Quaternion(0.24962778, -0.008717655, -0.024974115, 0.96798056)
+bones/23/rotation = Quaternion(-0.60871387, -0.0033154436, 0.0047912565, 0.79336846)
+bones/24/rotation = Quaternion(6.345524e-08, 0.9807643, -0.19519578, -1.8277877e-06)
 
 [node name="StateMachine" type="Node" parent="." unique_id=73779424 node_paths=PackedStringArray("initial_state")]
 script = ExtResource("2_tuyoq")
@@ -119,6 +127,23 @@ one_shot = true
 [node name="doublejumptimer" type="Timer" parent="." unique_id=1567177935]
 wait_time = 0.2
 one_shot = true
+
+[node name="wall_cast" type="ShapeCast3D" parent="." unique_id=1428223971]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.85, 0)
+shape = SubResource("CylinderShape3D_f1ej7")
+target_position = Vector3(0, 0, 0)
+
+[node name="spring_arm_pivot" type="Node3D" parent="." unique_id=915215503]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2, 0)
+script = ExtResource("13_jej6c")
+
+[node name="SpringArm3D" type="SpringArm3D" parent="spring_arm_pivot" unique_id=764826470]
+shape = SubResource("SphereShape3D_f1ej7")
+
+[node name="spring_position" type="Node3D" parent="spring_arm_pivot/SpringArm3D" unique_id=705539479]
+
+[node name="Camera3D" type="Camera3D" parent="spring_arm_pivot" unique_id=1386287222]
+script = ExtResource("14_f1ej7")
 
 [connection signal="timeout" from="doublejumptimer" to="." method="_on_doublejumptimer_timeout"]
 
