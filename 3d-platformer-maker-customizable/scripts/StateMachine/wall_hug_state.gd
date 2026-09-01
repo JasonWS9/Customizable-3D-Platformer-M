@@ -22,6 +22,8 @@ func update(_delta: float):
 	if !player.is_touching_wall() and !player.is_on_floor():
 		state_machine.change_state("fallstate")
 		pass
+	if player.jumpbuffertimer.time_left > 0 and player.is_touching_wall():
+		state_machine.change_state("walljumpstate")
 			
 func physics_update(_delta: float):
 	if player.velocity.y < -0.1:

@@ -6,6 +6,9 @@ var max_jumps: int = 2
 var jump_height: float
 
 func enter():
+	
+	player.jumpbuffertimer.stop()
+	
 	if player.jump_count > max_jumps:
 		player.jump_count = 0
 	
@@ -32,6 +35,13 @@ func enter():
 	player.velocity.y = sqrt(2.0 * jump_height * player.gravity)
 
 func update(_delta: float):
+	
+	if Input.is_action_just_pressed("spin"):
+		state_machine.change_state("spinstate")
+	
+	if Input.is_action_just_pressed("dive"):
+		state_machine.change_state("divestate")
+	
 	if Input.is_action_just_released("jump") and jump_height != player.triple_jump_height:
 		player.velocity.y *= 0.5
 	

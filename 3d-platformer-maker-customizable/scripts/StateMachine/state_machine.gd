@@ -6,6 +6,7 @@ class_name StateMachine
 
 var player: Player
 var current_state: State
+var previous_state: State
 var states: Dictionary = {}
 
 func start_state_machine():
@@ -40,6 +41,7 @@ func change_state(new_state_name: String) -> void:
 		return
 	
 	if current_state:
+		previous_state = current_state
 		current_state.exit()
 	
 	current_state = new_state

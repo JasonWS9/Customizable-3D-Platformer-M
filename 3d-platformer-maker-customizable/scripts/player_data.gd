@@ -3,10 +3,12 @@ extends Node
 #Class name is PlayerData
 
 var disable_input = false
+var disable_movement = false
+var disable_rotation = false
+
 
 @export_group("Movement")
 @export var speed: float = 3
-var disable_movement = false
 @export var acceleration: float
 @export var deceleration: float
 @export var air_acceleration: float
