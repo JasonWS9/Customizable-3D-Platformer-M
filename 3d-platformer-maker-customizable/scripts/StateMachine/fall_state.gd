@@ -3,11 +3,11 @@ extends State
 class_name FallState
 
 func enter():
-	player.gravity = player.falling_gravity
+	player.gravity = player_data.falling_gravity
 	player.animation_player.play("Fall")
 	
 func exit():
-	player.gravity = player.default_gravity
+	player.gravity = player_data.default_gravity
 	pass
 	
 func update(_delta: float):

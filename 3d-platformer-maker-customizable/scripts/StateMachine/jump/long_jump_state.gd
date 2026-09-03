@@ -7,20 +7,20 @@ func enter():
 	
 	player.jump_count = 0
 
-	player.velocity.y = sqrt(2.0 * player.long_jump_height * player.gravity)
+	player.velocity.y = sqrt(2.0 * player_data.long_jump_height * player.gravity)
 
-	player.velocity.x = player.long_jump_velocity * player.direction.x
-	player.velocity.z = player.long_jump_velocity * player.direction.z
+	player.velocity.x = player_data.long_jump_velocity * player.direction.x
+	player.velocity.z = player_data.long_jump_velocity * player.direction.z
 	player.animation_player.play("LongJump")
 	
-	PlayerData.disable_rotation = true
-	if !player.can_move_during_longjump:
-		PlayerData.disable_movement = true
+	GameManager.disable_rotation = true
+	if !player_data.can_move_during_longjump:
+		GameManager.disable_movement = true
 	
 func exit():
-	PlayerData.disable_movement = false
-	PlayerData.disable_rotation = false
-	player.gravity = player.default_gravity
+	GameManager.disable_movement = false
+	GameManager.disable_rotation = false
+	player.gravity = player_data.default_gravity
 	
 	
 func update(_delta: float):
@@ -31,7 +31,7 @@ func update(_delta: float):
 		state_machine.change_state("divestate")		
 	if player.velocity.y < -0.1 and !player.is_on_floor():
 		#state_machine.change_state("fallstate")
-		player.gravity = player.falling_gravity
+		player.gravity = player_data.falling_gravity
 		
 	if player.is_touching_wall() and !player.is_on_floor():
 		state_machine.change_state("wallhugstate")

@@ -14,10 +14,10 @@ func _process(_delta: float) -> void:
 func toggle_settings_ui():
 	if settings_ui.visible:
 		settings_ui.visible = false
-		PlayerData.disable_input = false
+		GameManager.disable_input = false
 		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 	else:
 		settings_ui.visible = true
-		PlayerData.disable_input = true
+		GameManager.disable_input = true
 
 		Input.mouse_mode = Input.MOUSE_MODE_CONFINED

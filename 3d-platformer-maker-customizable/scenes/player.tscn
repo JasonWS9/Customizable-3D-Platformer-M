@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://dk6536a3m37qi" path="res://scripts/player.gd" id="1_qhqgy"]
 [ext_resource type="PackedScene" uid="uid://hh84owlribsj" path="res://assets/3DGodotRobot.glb" id="2_fjrip"]
+[ext_resource type="Resource" uid="uid://di4q8s0dvdbpi" path="res://resources/player_data_default.tres" id="2_fulsm"]
 [ext_resource type="Script" uid="uid://crvo8ekbocy41" path="res://scripts/StateMachine/state_machine.gd" id="2_tuyoq"]
 [ext_resource type="Script" uid="uid://cq38u05kgt2lk" path="res://scripts/StateMachine/idle_state.gd" id="3_tuyoq"]
 [ext_resource type="Script" uid="uid://cn8qn8uswi8qa" path="res://scripts/StateMachine/walk_state.gd" id="4_fjrip"]
@@ -39,25 +40,7 @@ radius = 0.3
 [node name="player" type="CharacterBody3D" unique_id=1258556808]
 collision_layer = 2
 script = ExtResource("1_qhqgy")
-air_acceleration = 6.0
-air_deceleration = 5.0
-long_jump_height = 1.6
-long_jump_velocity = 16.0
-backflip_height = 3.5
-backflip_velocity = 4.0
-can_move_during_longjump = true
-can_move_during_backflip = true
-wall_jump_height = 4.5
-wall_jump_velocity = 7.0
-spin_height = 3.0
-dive_velocity = Vector2(23, -2)
-camera_sensitivity = 0.01
-camera_lerp_power = 8
-default_camera_zoom = 6
-default_gravity = 16.0
-falling_gravity = 20.0
-jump_peak_gravity = 10.0
-wall_hug_gravity = 5.0
+stats = ExtResource("2_fulsm")
 
 [node name="normal_collision" type="CollisionShape3D" parent="." unique_id=1212412166]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.85, 0)

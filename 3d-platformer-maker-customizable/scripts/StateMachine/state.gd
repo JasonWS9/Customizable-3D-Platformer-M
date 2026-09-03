@@ -4,6 +4,7 @@ class_name State
 
 var state_machine: StateMachine
 var player: Player
+var player_data: PlayerData
 
 func enter():
 	pass

@@ -4,13 +4,13 @@ class_name WallHugState
 
 func enter():
 	player.animation_player.play("WallSlide")
-	PlayerData.disable_movement = true
+	GameManager.disable_movement = true
 	player.velocity.x *= 0.2
 	player.velocity.z *= 0.2
 	
 func exit():
-	player.gravity = player.default_gravity
-	PlayerData.disable_movement = false
+	player.gravity = player_data.default_gravity
+	GameManager.disable_movement = false
 
 	pass
 	
@@ -27,6 +27,6 @@ func update(_delta: float):
 			
 func physics_update(_delta: float):
 	if player.velocity.y < -0.1:
-		player.gravity = player.wall_hug_gravity
+		player.gravity = player_data.wall_hug_gravity
 	else:
-		player.gravity = player.default_gravity
+		player.gravity = player_data.default_gravity

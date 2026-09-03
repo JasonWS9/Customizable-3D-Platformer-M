@@ -2,15 +2,12 @@ extends State
 
 class_name CrouchState
 
-var current_speed
-
-
 func enter():
 	player.animation_player.play("Crouch")
 	player.normal_collision.disabled = true
 	player.crouching_collision.disabled = false
-	current_speed = player.speed
-	player.speed *= 0.3
+	
+	player.speed = player_data.crouching_speed
 
 	
 func update(_delta: float):
@@ -29,6 +26,6 @@ func physics_update(_delta: float):
 	pass
 	
 func exit():
-	player.speed = current_speed
+	player.speed = player_data.default_speed
 	player.normal_collision.disabled = false
 	player.crouching_collision.disabled = true

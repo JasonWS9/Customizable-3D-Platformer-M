@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="PlayerData" format=3 uid="uid://di4q8s0dvdbpi"]
+
+[ext_resource type="Script" uid="uid://13io3l8vgio1" path="res://scripts/player_data.gd" id="1_25tvk"]
+
+[resource]
+script = ExtResource("1_25tvk")
+jump_peak_threshold = 0.15
+long_jump_velocity = 20.0
+can_move_during_longjump = true
+can_move_during_backflip = true
+camera_sensitivity = 0.01
+metadata/_custom_type_script = "uid://13io3l8vgio1"

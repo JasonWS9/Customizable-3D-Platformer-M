@@ -13,20 +13,20 @@ func enter():
 	if player.wall_cast.is_colliding():
 		wall_normal = player.wall_cast.get_collision_normal(0)
 	
-	player.velocity.y = sqrt(2.0 * player.wall_jump_height * player.gravity)
+	player.velocity.y = sqrt(2.0 * player_data.wall_jump_height * player.gravity)
 		
-	player.velocity.x = wall_normal.x * player.wall_jump_velocity
-	player.velocity.z = wall_normal.z * player.wall_jump_velocity
+	player.velocity.x = wall_normal.x * player_data.wall_jump_velocity
+	player.velocity.z = wall_normal.z * player_data.wall_jump_velocity
 	
-	PlayerData.disable_rotation = true	
-	PlayerData.disable_movement = true
+	GameManager.disable_rotation = true	
+	GameManager.disable_movement = true
 	await get_tree().create_timer(0.2).timeout
-	PlayerData.disable_movement = false
+	GameManager.disable_movement = false
 
 	
 func exit():
-	PlayerData.disable_movement = false	
-	PlayerData.disable_rotation = false
+	GameManager.disable_movement = false	
+	GameManager.disable_rotation = false
 		
 func update(_delta: float):
 	if Input.is_action_just_pressed("spin"):

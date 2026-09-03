@@ -13,7 +13,7 @@ func update(_delta: float):
 	if Input.is_action_just_pressed("dive"):
 		state_machine.change_state("divestate")
 	
-	if player.jumpbuffertimer.time_left > 0 and player.canjump:
+	if player.jumpbuffertimer.time_left > 0:
 		state_machine.change_state("jumpstate")
 	elif (player.direction):
 		state_machine.change_state("walkstate")

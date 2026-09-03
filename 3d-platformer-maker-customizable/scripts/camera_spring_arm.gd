@@ -11,18 +11,18 @@ var player: Player
 
 func _ready() -> void:
 	player = get_parent()
-	spring_arm_3d.spring_length = player.default_camera_zoom
+	spring_arm_3d.spring_length = player.stats.default_camera_zoom
 
 func _process(_delta: float) -> void:
 	pass
 		
 func _unhandled_input(event: InputEvent):
-	if event is InputEventMouseMotion and !PlayerData.disable_input:
-		rotation.y -= event.relative.x * player.camera_sensitivity
+	if event is InputEventMouseMotion and !GameManager.disable_input:
+		rotation.y -= event.relative.x * player.stats.camera_sensitivity
 		rotation.y = wrapf(rotation.y, 0, TAU) #Keeps rotation between 0 and 360 degrees (TAU is 360 degrees)
 		
-		rotation.x -= event.relative.y * player.camera_sensitivity
-		rotation.x = clamp(rotation.x, player.min_camera_vertical, player.max_camera_vertical)
+		rotation.x -= event.relative.y * player.stats.camera_sensitivity
+		rotation.x = clamp(rotation.x, player.stats.min_camera_vertical, player.stats.max_camera_vertical)
 
 	if event.is_action_pressed("zoom_in"):
 		if spring_arm_3d.spring_length > 1:

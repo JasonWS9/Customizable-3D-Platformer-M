@@ -9,16 +9,14 @@ func enter():
 	player.animation_player.play("Attack1")
 	
 	if !player.is_on_floor():	
-		player.velocity.y = sqrt(2.0 * player.spin_height * player.gravity)
+		player.velocity.y = sqrt(2.0 * player_data.spin_height * player.gravity)
 		player.velocity.x = 0
 		player.velocity.z = 0
-	#PlayerData.disable_rotation = true
+	#GameManager.disable_rotation = true
 	
-
-
 func exit():
-	#PlayerData.disable_rotation = false
-	player.gravity = player.default_gravity
+	#GameManager.disable_rotation = false
+	player.gravity = player_data.default_gravity
 
 func update(_delta: float):
 	if Input.is_action_just_pressed("dive"):

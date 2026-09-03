@@ -13,11 +13,10 @@ config_version=5
 config/name="3d platformer maker customizable"
 run/main_scene="uid://boyxwmw0j81cn"
 config/features=PackedStringArray("4.7", "Forward Plus")
-config/icon="res://icon.svg"
 
 [autoload]
 
-PlayerData="*uid://13io3l8vgio1"
+GameManager="*uid://ct4ys31gltkbl"
 
 [display]
 

@@ -16,6 +16,7 @@ func start_state_machine():
 			states[child.name.to_lower()] = child
 			child.state_machine = self
 			child.player = player
+			child.player_data = player.stats
 			
 	if initial_state:
 		change_state(initial_state.name.to_lower())

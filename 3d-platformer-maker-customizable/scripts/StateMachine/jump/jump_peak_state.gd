@@ -3,10 +3,10 @@ extends State
 class_name JumpPeakState
 
 func enter():
-	player.gravity = player.jump_peak_gravity
+	player.gravity = player_data.jump_peak_gravity
 	
 func exit():
-	player.gravity = player.default_gravity
+	player.gravity = player_data.default_gravity
 	pass
 	
 func update(_delta: float):
@@ -22,7 +22,7 @@ func update(_delta: float):
 	if player.is_touching_wall() and !player.is_on_floor():
 		state_machine.change_state("wallhugstate")	
 		
-	if !(player.velocity.y > -player.jump_peak_threshold and player.velocity.y < player.jump_peak_threshold):
+	if !(player.velocity.y > -player_data.jump_peak_threshold and player.velocity.y < player_data.jump_peak_threshold):
 		if player.velocity.y < -0.1 and !player.is_on_floor():
 			state_machine.change_state("fallstate")
 	

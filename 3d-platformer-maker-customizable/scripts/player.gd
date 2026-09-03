@@ -2,7 +2,6 @@ extends CharacterBody3D
 
 class_name Player
 
-
 @onready var visuals: Node3D = $visuals
 @onready var state_machine: StateMachine = $StateMachine
 @onready var jumpbuffertimer: Timer = $jumpbuffertimer
@@ -17,65 +16,32 @@ class_name Player
 @onready var wall_cast: ShapeCast3D = $wall_cast
 @onready var camera_3d: Camera3D = $spring_arm_pivot/Camera3D
 
+@export var stats: PlayerData
+
+
 #region Variables
-@export_group("Movement")
+
+var speed: float
 var direction: Vector3
-@export var speed: float = 8
 var accel: float
 var decel: float
 var acceleration_multiplier: float = 1
 var deceleration_multiplier: float = 1
-@export var acceleration: float = 10
-@export var deceleration: float = 12
-@export var air_acceleration: float = 8
-@export var air_deceleration: float = 4
 var grounded_velocity: Vector3
 
-@export_group("Jump")
 var jump_count: int
 var was_on_floor = true
-var canjump = true
-@export var jump_height: float = 2
-@export var double_jump_height: float = 3
-@export var triple_jump_height: float = 5
-@export var jump_peak_threshold: float = 0.2
 
-
-
-@export_group("Other Jumps")
-@export var long_jump_height: float = 2.0
-@export var long_jump_velocity: float = 15.0
-@export var backflip_height: float = 4.0
-@export var backflip_velocity: float = 1.5
-@export var can_move_during_longjump: bool = false
-@export var can_move_during_backflip: bool = false
-@export var wall_jump_height: float = 4
-@export var wall_jump_velocity: float = 3
-@export var spin_height: float = 2
-
-@export_group("Dive")
-@export var dive_velocity: Vector2
-
-@export_group("Camera")
-@export var camera_sensitivity = 0.5
-@export var cam_fov: float = 75.0
-@export_range(-90.0, 0, 1, "radians_as_degrees") var min_camera_vertical: float = -PI/2
-@export_range(0, 90.0, 1, "radians_as_degrees") var max_camera_vertical: float = PI/4
-@export var camera_lerp_power = 6
-@export var default_camera_zoom = 5
-
-@export_group("Gravity")
 var gravity : float
-@export var default_gravity: float
-@export var falling_gravity: float
-@export var jump_peak_gravity: float
-@export var wall_hug_gravity: float
+
+var movement_dot = 1
 
 #endregion
 
 func _ready() -> void:
 	state_machine.start_state_machine()
-	gravity = default_gravity
+	gravity = stats.default_gravity
+	speed = stats.default_speed
 	crouching_collision.disabled = true
 	
 	crouching_collision.disabled = true
@@ -113,11 +79,11 @@ func _physics_process(delta: float) -> void:
 #region Acceleration & Deceleration	
 	if state_machine.current_state != WallHugState:
 		if is_on_floor():
-			accel = acceleration
-			decel = deceleration
+			accel = stats.acceleration
+			decel = stats.deceleration
 		else:
-			accel = air_acceleration
-			decel = air_deceleration
+			accel = stats.air_acceleration
+			decel = stats.air_deceleration
 	
 	#Checks if the player is above their normal speed cap and increases deceleration
 	if grounded_velocity.length() > speed:
@@ -125,23 +91,22 @@ func _physics_process(delta: float) -> void:
 	else:
 		deceleration_multiplier = 1
 		
-	var dot = 1
 	if grounded_velocity.length() >= 0.1:
-		dot = grounded_velocity.normalized().dot(direction)
+		movement_dot = grounded_velocity.normalized().dot(direction)
 
 	if direction:
 		if is_on_floor():
-			if dot < -0.95:
+			if movement_dot < -0.95:
 				acceleration_multiplier = 3
-			elif dot < 0.9:
-				acceleration_multiplier = 2 + (1 - dot)
+			elif movement_dot < 0.9:
+				acceleration_multiplier = 2 + (1 - movement_dot)
 			else:
 				acceleration_multiplier = 1
 		else:
-			if dot < -0.95:
+			if movement_dot < -0.95:
 				acceleration_multiplier = 2
-			elif dot < 0.9:
-				acceleration_multiplier = 1 + (1 - dot)
+			elif movement_dot < 0.9:
+				acceleration_multiplier = 1 + (1 - movement_dot)
 			else:
 				acceleration_multiplier = 1	
 	else:
@@ -151,8 +116,8 @@ func _physics_process(delta: float) -> void:
 	var final_deceleration = decel * deceleration_multiplier * delta
 #endregion	
 	
-	if direction and !PlayerData.disable_movement:
-		if !PlayerData.disable_rotation:
+	if direction and !GameManager.disable_movement:
+		if !GameManager.disable_rotation:
 			visuals.look_at(position - direction)
 		grounded_velocity = grounded_velocity.move_toward(direction * speed, final_acceleration)
 

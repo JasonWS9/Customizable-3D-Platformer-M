@@ -13,25 +13,25 @@ func enter():
 
 	player.jump_count = 0
 
-	player.velocity.y = player.dive_velocity.y
+	player.velocity.y = player_data.dive_velocity.y
 
 	if state_machine.previous_state is WallJumpState:
-		player.velocity.x = player.dive_velocity.x * player.direction.x
-		player.velocity.z = player.dive_velocity.x * player.direction.z
+		player.velocity.x = player_data.dive_velocity.x * player.direction.x
+		player.velocity.z = player_data.dive_velocity.x * player.direction.z
 	else:
-		player.velocity.x = player.dive_velocity.x * forwards_dir.x
-		player.velocity.z = player.dive_velocity.x * forwards_dir.z	
+		player.velocity.x = player_data.dive_velocity.x * forwards_dir.x
+		player.velocity.z = player_data.dive_velocity.x * forwards_dir.z	
 
 	player.animation_player.play("Dive")
 	
-	PlayerData.disable_rotation = true
-	PlayerData.disable_movement = true
+	GameManager.disable_rotation = true
+	GameManager.disable_movement = true
 	
 func exit():
-	PlayerData.disable_movement = false
-	PlayerData.disable_rotation = false
+	GameManager.disable_movement = false
+	GameManager.disable_rotation = false
 	
-	player.gravity = player.default_gravity
+	player.gravity = player_data.default_gravity
 	
 	player.normal_collision.disabled = false
 	player.crouching_collision.disabled = true
@@ -42,7 +42,7 @@ func update(_delta: float):
 		
 	if player.velocity.y < -0.1 and !player.is_on_floor():
 		#state_machine.change_state("fallstate")
-		player.gravity = player.falling_gravity
+		player.gravity = player_data.falling_gravity
 		
 	if player.is_touching_wall() and !player.is_on_floor():
 		state_machine.change_state("wallhugstate")

@@ -9,4 +9,4 @@ func _ready() -> void:
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
-	position = lerp(position, spring_position.position, delta * player.camera_lerp_power)
+	position = lerp(position, spring_position.position, delta * player.stats.camera_lerp_power)
